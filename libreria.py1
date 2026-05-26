@@ -1,0 +1,150 @@
+# =========================
+# SISTEMA DE BIBLIOTECA
+# =========================
+
+libros = []
+
+
+# Registrar libro
+def registrar_libro():
+
+    titulo = input("Título: ")
+    autor = input("Autor: ")
+    anio = input("Año de publicación: ")
+
+    libro = {
+        "titulo": titulo,
+        "autor": autor,
+        "anio": anio
+    }
+
+    libros.append(libro)
+
+    print("\nLibro registrado correctamente.\n")
+
+
+# Mostrar libros
+def mostrar_libros():
+
+    if len(libros) == 0:
+        print("\nNo hay libros registrados.\n")
+        return
+
+    print("\n===== LISTA DE LIBROS =====")
+
+    for i, libro in enumerate(libros, start=1):
+
+        print(f"""
+Libro {i}
+Título: {libro["titulo"]}
+Autor: {libro["autor"]}
+Año: {libro["anio"]}
+--------------------
+""")
+
+
+# Buscar libro
+def buscar_libro():
+
+    buscar = input("Ingrese el título del libro: ")
+
+    for libro in libros:
+
+        if libro["titulo"].lower() == buscar.lower():
+
+            print("\nLibro encontrado")
+            print("Título:", libro["titulo"])
+            print("Autor:", libro["autor"])
+            print("Año:", libro["anio"])
+            return
+
+    print("\nLibro no encontrado.\n")
+
+
+# Eliminar libro
+def eliminar_libro():
+
+    titulo_eliminar = input(
+        "Ingrese el título del libro a eliminar: "
+    )
+
+    for libro in libros:
+
+        if libro["titulo"].lower() == titulo_eliminar.lower():
+
+            confirmar = input(
+                "¿Seguro que desea eliminar este libro? (s/n): "
+            )
+
+            if confirmar.lower() == "s":
+
+                libros.remove(libro)
+
+                print(
+                    "Libro eliminado correctamente.\n"
+                )
+
+            else:
+
+                print(
+                    "Eliminación cancelada.\n"
+                )
+
+            return
+
+    print("Libro no encontrado.\n")
+
+
+# Menú principal
+def menu_principal():
+
+    while True:
+
+        print("""
+===== BIBLIOTECA =====
+
+1. Registrar libro
+2. Mostrar libros
+3. Buscar libro
+4. Eliminar libro
+5. Salir
+""")
+
+        opcion = input(
+            "\nSeleccione una opción: "
+        )
+
+        if opcion == "1":
+
+            registrar_libro()
+
+        elif opcion == "2":
+
+            mostrar_libros()
+
+        elif opcion == "3":
+
+            buscar_libro()
+
+        elif opcion == "4":
+
+            eliminar_libro()
+
+        elif opcion == "5":
+
+            print(
+                "\nCerrando el sistema de biblioteca... ¡Hasta luego!"
+            )
+
+            break
+
+        else:
+
+            print(
+                "\nError: Opción no válida. Por favor escriba un número del 1 al 5."
+            )
+
+
+# Ejecutar programa
+if __name__ == "__main__":
+    menu_principal()
